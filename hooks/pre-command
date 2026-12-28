@@ -3,6 +3,8 @@
 set -euo pipefail
 
 PLUGIN_PREFIX="BUILDKITE_PLUGIN_INSTALL_NIX"
+# IMPROVE: unpin once the Nix inside devenv reads the ML-DSA trusted keys that Determinate Nix 3.25.0 adds
+NIX_INSTALLER_VERSION="v3.24.5"
 
 collect_plugin_list() {
   local key="$1"
@@ -68,7 +70,7 @@ case "$OSTYPE" in
     ;;
 esac
 
-curl --proto '=https' --tlsv1.2 -sSf -L "https://install.determinate.systems/nix?ci=buildkite" | \
+curl --proto '=https' --tlsv1.2 -sSf -L "https://install.determinate.systems/nix/tag/${NIX_INSTALLER_VERSION}?ci=buildkite" | \
     sh -s -- "${planner_args[@]}" \
       ${extra_conf_args[@]+"${extra_conf_args[@]}"}
 
